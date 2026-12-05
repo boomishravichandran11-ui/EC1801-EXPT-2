@@ -21,9 +21,9 @@ File name	Purpose
 logic_gates.v	Logic-gate RTL
 logic_gates_tb.v	All input combinations and VCD generation
  # Verilog  Program
-assign y_and = a & b;   // AND gate
-assign y_or  = a | b;   // OR gate
-assign y_not = ~a;      // NOT gate (inverter)
+assign y_and = a & b;  // AND gate
+assign y_or  = a | b;  // OR gate
+assign y_not = ~a;     // NOT gate (inverter)
 # **Test Bench Program**
 reg a, b;
 wire y_and, y_or, y_not;
@@ -38,12 +38,15 @@ basic_gates uut (
 );
 
 initial begin
-    // ---- VCD dump setup ----
-    $dumpfile("basic_gates.vcd");   // name of the VCD file to be generated
-    $dumpvars(0, tb2);               // dump all signals in this testbench hierarchy
+    // VCD dump setup
+    $dumpfile("basic_gates.vcd");  // Name of the VCD file to be generated
+    $dumpvars(0, tb2);             // Dump all signals in this testbench hierarchy
 
-    // ---- Apply all 4 input combinations ----
-    $monitor("Time=%0t a=%b b=%b | AND=%b OR=%b NOT(a)=%b", $time, a, b, y_and, y_or, y_not);
+    // Apply all 4 input combinations
+    $monitor(
+        "Time=%0t a=%b b=%b | AND=%b OR=%b NOT(a)=%b",
+        $time, a, b, y_and, y_or, y_not
+    );
 
     a = 0; b = 0; #10;
     a = 0; b = 1; #10;
@@ -51,9 +54,7 @@ initial begin
     a = 1; b = 1; #10;
 
     #10 $finish;
-
-
-
+end
  
 <img width="940" height="318" alt="image" src="https://github.com/user-attachments/assets/8a343bdb-ffb4-4aac-8b88-cf59eca374a8" />
 
@@ -109,24 +110,3 @@ Output
 <img width="1600" height="900" alt="image" src="https://github.com/user-attachments/assets/87a0078b-5fc8-494e-ad34-d63a7ad81cf1" />
 
  
-# Viva-Voce Questions
-
-•	What is a logic gate?
-
-•	What are the basic logic gates in digital electronics?
-
-•	What is the Boolean expression for an AND gate? An OR gate? A NOT gate?
-
-•	Why is the NOT gate also called an inverter?
-
-•	What is a universal gate, and how can NAND/NOR realize AND, OR, and NOT?
-
-•	What is the purpose of a Verilog testbench?
-
-•	Why is a VCD file generated?
-
-•	What is the purpose of ./simv?
-•	What is the purpose of DVE?
-•	What is the difference between simulation and synthesis?
-•	What is the difference between $dumpfile and $dumpvars?
-
